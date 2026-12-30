@@ -19,6 +19,10 @@ index_content = let r = read(readme, String)
     r = replace(r, r"</div>" => "")
 
     top_part = """
+    ```@meta
+    EditURL = "../../README.md"
+    ```
+
     # Introduction
 
     """
@@ -35,6 +39,9 @@ index_md = joinpath(@__DIR__, "src", "index.md")
 open(index_md, "w") do f
     write(f, index_content)
 end
+
+# The README displays the logo from the repository root:
+cp(joinpath(@__DIR__, "..", "logo.png"), joinpath(@__DIR__, "src", "logo.png"); force=true)
 
 DocMeta.setdocmeta!(DynamicDiff, :DocTestSetup, :(using DynamicDiff); recursive=true)
 
